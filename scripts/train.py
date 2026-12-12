@@ -21,6 +21,17 @@ import yaml
 from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+# python.org builds of Python on macOS ship without root certificates, which
+# breaks downloading the pretrained weights. Use certifi's bundle if present.
+try:
+    import os
+
+    import certifi
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+except ImportError:
+    pass
+
 from food101.data import make_loader  # noqa: E402
 from food101.engine import Timer, cosine_with_warmup, evaluate, train_one_epoch  # noqa: E402
 from food101.models import (backbone_parameters, build_model, head_parameters,  # noqa: E402

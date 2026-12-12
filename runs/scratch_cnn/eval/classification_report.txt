@@ -1,0 +1,26 @@
+                      precision    recall  f1-score   support
+
+               steak      0.492     0.492     0.492       250
+        filet_mignon      0.584     0.584     0.584       250
+           prime_rib      0.722     0.852     0.782       250
+           pork_chop      0.616     0.604     0.610       250
+               ramen      0.892     0.860     0.876       250
+                 pho      0.878     0.952     0.914       250
+      chocolate_cake      0.662     0.832     0.738       250
+    chocolate_mousse      0.742     0.632     0.683       250
+            tiramisu      0.806     0.796     0.801       250
+ spaghetti_bolognese      0.936     0.872     0.903       250
+ spaghetti_carbonara      0.894     0.940     0.916       250
+           hamburger      0.837     0.740     0.786       250
+pulled_pork_sandwich      0.796     0.720     0.756       250
+               tacos      0.772     0.760     0.766       250
+              nachos      0.828     0.752     0.788       250
+               sushi      0.915     0.816     0.863       250
+             sashimi      0.903     0.928     0.915       250
+               pizza      0.914     0.896     0.905       250
+        french_fries      0.885     0.928     0.906       250
+        caesar_salad      0.860     0.932     0.894       250
+
+            accuracy                          0.794      5000
+           macro avg      0.797     0.794     0.794      5000
+        weighted avg      0.797     0.794     0.794      5000

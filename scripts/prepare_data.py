@@ -45,12 +45,23 @@ from food101.classes import CLASSES  # noqa: E402
 KAGGLE_DATASET = "dansbecker/food-101"
 
 
+def _skip(name: str) -> bool:
+    """macOS zip junk (__MACOSX, ._files) and hidden folders are never data."""
+    return name == "__MACOSX" or name.startswith(".")
+
+
+def _has_real_jpgs(folder: Path) -> bool:
+    return any(not p.name.startswith("._") for p in folder.glob("*.jpg"))
+
+
 def find_images_dir(raw_root: Path):
-    """Find a folder that has one sub-folder per class (e.g. images/steak/...)."""
+    """Find a folder that has one sub-folder of real JPEGs per class (images/steak/...)."""
     for dirpath, dirnames, _ in os.walk(raw_root):
-        if all(c in dirnames for c in CLASSES):
-            return Path(dirpath)
-        dirnames[:] = sorted(d for d in dirnames if d not in CLASSES)
+        dirnames[:] = sorted(d for d in dirnames if not _skip(d))
+        here = Path(dirpath)
+        if all(c in dirnames for c in CLASSES) and all(_has_real_jpgs(here / c) for c in CLASSES):
+            return here
+        dirnames[:] = [d for d in dirnames if d not in CLASSES]
     return None
 
 
@@ -58,25 +69,37 @@ def find_food101(raw_root: Path):
     """Return (meta_dir or None, images_dir) for a Food-101 copy anywhere under raw_root.
 
     Handles the official layout (food-101/{images,meta}) and Kaggle layouts,
-    which nest the same folders one or more levels deeper. If no meta/ folder
-    with the official lists exists, meta_dir is None.
+    which nest the same folders one or more levels deeper. Prefers the images/
+    folder that sits next to meta/. If no meta/ folder with the official lists
+    exists, meta_dir is None.
     """
+    meta_dir = None
+    for dirpath, dirnames, filenames in os.walk(raw_root):
+        # Never descend into image folders (100k files) or macOS junk.
+        dirnames[:] = sorted(d for d in dirnames
+                             if d != "images" and d not in CLASSES and not _skip(d))
+        if Path(dirpath).name == "meta" and ("train.txt" in filenames
+                                             or "train.json" in filenames):
+            meta_dir = Path(dirpath)
+            break
+    if meta_dir is not None:
+        for base in (meta_dir.parent, meta_dir.parent.parent):
+            images = base / "images"
+            if images.is_dir() and all(_has_real_jpgs(images / c) for c in CLASSES
+                                       if (images / c).is_dir()) \
+                    and all((images / c).is_dir() for c in CLASSES):
+                return meta_dir, images
     images_dir = find_images_dir(raw_root)
     if images_dir is None:
         return None
-    for dirpath, dirnames, filenames in os.walk(raw_root):
-        # Never descend into the 101 image folders (100k files): too slow.
-        dirnames[:] = sorted(d for d in dirnames if d != "images" and d not in CLASSES)
-        if Path(dirpath).name == "meta" and ("train.txt" in filenames
-                                             or "train.json" in filenames):
-            return Path(dirpath), images_dir
-    return None, images_dir
+    return meta_dir, images_dir
 
 
 def extract_archives(raw_root: Path) -> bool:
     """Extract any Food-101 zip/tar archive found under raw_root. Returns True if any."""
     archives = [p for p in raw_root.rglob("*")
-                if p.is_file() and p.name.endswith((".zip", ".tar.gz", ".tgz", ".tar"))]
+                if p.is_file() and p.name.endswith((".zip", ".tar.gz", ".tgz", ".tar"))
+                and "__MACOSX" not in p.parts and not p.name.startswith("._")]
     for a in archives:
         dest = a.parent / (a.name.split(".")[0] + "_extracted")
         if dest.exists():

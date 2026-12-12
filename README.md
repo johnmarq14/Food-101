@@ -118,6 +118,12 @@ This writes `results/`, which contains:
 
 The seed is fixed (42) for the split, the weight initialization and data shuffling. GPU kernels, especially on MPS, are not bit-for-bit deterministic, so repeated runs can differ slightly, typically by a fraction of a percent.
 
+## Troubleshooting
+
+- **`SSL: CERTIFICATE_VERIFY_FAILED` on macOS** when downloading data or pretrained weights: Python from python.org has no root certificates. `train.py` now uses certifi's certificates automatically. If you still see the error, run `export SSL_CERT_FILE=$(python -m certifi)` in the same terminal, or run `/Applications/Python 3.x/Install Certificates.command` once.
+- **The Mac sleeps during training:** start training with `caffeinate -i python scripts/train.py ...`, or add `--resume` to continue from the last finished epoch.
+- **Measured speed on an M3 MacBook Pro (MPS):** the scratch CNN takes about 73 s per epoch, or 49 min for 40 epochs. ResNet-50 takes about 75 s per epoch while its backbone is frozen and about 193 s with full fine-tuning, or 36 min for 12 epochs.
+
 ## Repository layout
 
 ```
