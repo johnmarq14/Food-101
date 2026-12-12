@@ -1,0 +1,138 @@
+{
+  "model": "resnet50",
+  "run_name": "resnet50_scratch",
+  "pretrained": false,
+  "split": "test",
+  "num_images": 5000,
+  "accuracy": 0.6738,
+  "macro_f1": 0.6705444092605569,
+  "top5_accuracy": 0.9484,
+  "test_loss": 1.0562922773361205,
+  "parameters": 23549012,
+  "best_epoch": 11,
+  "epochs_trained": 12,
+  "train_minutes": 38.62729927079442,
+  "inference_ms_per_image": 5.768469716608524,
+  "per_class": {
+    "steak": {
+      "precision": 0.4690721649484536,
+      "recall": 0.364,
+      "f1": 0.4099099099099099,
+      "support": 250
+    },
+    "filet_mignon": {
+      "precision": 0.4372623574144487,
+      "recall": 0.46,
+      "f1": 0.44834307992202727,
+      "support": 250
+    },
+    "prime_rib": {
+      "precision": 0.6411149825783972,
+      "recall": 0.736,
+      "f1": 0.6852886405959032,
+      "support": 250
+    },
+    "pork_chop": {
+      "precision": 0.5260869565217391,
+      "recall": 0.484,
+      "f1": 0.5041666666666667,
+      "support": 250
+    },
+    "ramen": {
+      "precision": 0.7238493723849372,
+      "recall": 0.692,
+      "f1": 0.7075664621676891,
+      "support": 250
+    },
+    "pho": {
+      "precision": 0.8181818181818182,
+      "recall": 0.864,
+      "f1": 0.8404669260700389,
+      "support": 250
+    },
+    "chocolate_cake": {
+      "precision": 0.5476923076923077,
+      "recall": 0.712,
+      "f1": 0.6191304347826087,
+      "support": 250
+    },
+    "chocolate_mousse": {
+      "precision": 0.5350877192982456,
+      "recall": 0.488,
+      "f1": 0.5104602510460251,
+      "support": 250
+    },
+    "tiramisu": {
+      "precision": 0.6996047430830039,
+      "recall": 0.708,
+      "f1": 0.7037773359840954,
+      "support": 250
+    },
+    "spaghetti_bolognese": {
+      "precision": 0.7876447876447876,
+      "recall": 0.816,
+      "f1": 0.8015717092337917,
+      "support": 250
+    },
+    "spaghetti_carbonara": {
+      "precision": 0.8589211618257261,
+      "recall": 0.828,
+      "f1": 0.8431771894093686,
+      "support": 250
+    },
+    "hamburger": {
+      "precision": 0.7029702970297029,
+      "recall": 0.568,
+      "f1": 0.6283185840707964,
+      "support": 250
+    },
+    "pulled_pork_sandwich": {
+      "precision": 0.6188679245283019,
+      "recall": 0.656,
+      "f1": 0.6368932038834951,
+      "support": 250
+    },
+    "tacos": {
+      "precision": 0.4807692307692308,
+      "recall": 0.5,
+      "f1": 0.49019607843137253,
+      "support": 250
+    },
+    "nachos": {
+      "precision": 0.6898395721925134,
+      "recall": 0.516,
+      "f1": 0.5903890160183066,
+      "support": 250
+    },
+    "sushi": {
+      "precision": 0.7236842105263158,
+      "recall": 0.66,
+      "f1": 0.6903765690376569,
+      "support": 250
+    },
+    "sashimi": {
+      "precision": 0.7673611111111112,
+      "recall": 0.884,
+      "f1": 0.8215613382899628,
+      "support": 250
+    },
+    "pizza": {
+      "precision": 0.8053435114503816,
+      "recall": 0.844,
+      "f1": 0.82421875,
+      "support": 250
+    },
+    "french_fries": {
+      "precision": 0.8365758754863813,
+      "recall": 0.86,
+      "f1": 0.8481262327416174,
+      "support": 250
+    },
+    "caesar_salad": {
+      "precision": 0.7798507462686567,
+      "recall": 0.836,
+      "f1": 0.806949806949807,
+      "support": 250
+    }
+  }
+}

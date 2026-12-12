@@ -21,8 +21,10 @@ from food101.classes import SIMILAR_GROUPS  # noqa: E402
 from food101.plots import plot_history, plot_per_class_f1, pretty  # noqa: E402
 from food101.utils import load_json, save_json  # noqa: E402
 
+# Keyed by run_name (falls back to the model name for older metrics files).
 LABELS = {"scratch_cnn": "Scratch CNN", "resnet18": "ResNet-18 (transfer)",
-          "resnet50": "ResNet-50 (transfer)", "efficientnet_b0": "EfficientNet-B0 (transfer)"}
+          "resnet50": "ResNet-50 (transfer)", "resnet50_scratch": "ResNet-50 (random init)",
+          "efficientnet_b0": "EfficientNet-B0 (transfer)"}
 
 
 def load_cm(run: Path):
@@ -67,7 +69,8 @@ def main():
     for r in map(Path, args.runs):
         m = load_json(r / "eval" / "metrics.json")
         hist = load_json(r / "history.json")["history"]
-        label = LABELS.get(m["model"], m["model"])
+        name = m.get("run_name", m["model"])
+        label = LABELS.get(name, name)
         classes, cm = load_cm(r)
         last = hist[-1]
         summary[label] = {

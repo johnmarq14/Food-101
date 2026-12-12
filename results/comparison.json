@@ -12,6 +12,18 @@
       "final_val_acc": 0.7463153193389906,
       "inference_ms_per_image": 3.745596491545439
     },
+    "ResNet-50 (random init)": {
+      "test_accuracy": 0.6738,
+      "test_macro_f1": 0.6705444092605569,
+      "test_top5_accuracy": 0.9484,
+      "parameters_millions": 23.549012,
+      "epochs": 12,
+      "best_epoch": 11,
+      "train_minutes": 38.62729927079442,
+      "final_train_acc": 0.6349717336683417,
+      "final_val_acc": 0.6301920500223314,
+      "inference_ms_per_image": 5.768469716608524
+    },
     "ResNet-50 (transfer)": {
       "test_accuracy": 0.8842,
       "test_macro_f1": 0.8839806486368339,
@@ -92,6 +104,74 @@
         "accuracy": 0.872,
         "within_group_error": 0.048,
         "outside_group_error": 0.08
+      }
+    },
+    "ResNet-50 (random init)": {
+      "red_meat": {
+        "classes": [
+          "steak",
+          "filet_mignon",
+          "prime_rib",
+          "pork_chop"
+        ],
+        "accuracy": 0.511,
+        "within_group_error": 0.316,
+        "outside_group_error": 0.173
+      },
+      "noodle_soup": {
+        "classes": [
+          "ramen",
+          "pho"
+        ],
+        "accuracy": 0.778,
+        "within_group_error": 0.064,
+        "outside_group_error": 0.158
+      },
+      "chocolate_dessert": {
+        "classes": [
+          "chocolate_cake",
+          "chocolate_mousse",
+          "tiramisu"
+        ],
+        "accuracy": 0.636,
+        "within_group_error": 0.23466666666666666,
+        "outside_group_error": 0.12933333333333333
+      },
+      "spaghetti": {
+        "classes": [
+          "spaghetti_bolognese",
+          "spaghetti_carbonara"
+        ],
+        "accuracy": 0.822,
+        "within_group_error": 0.054,
+        "outside_group_error": 0.124
+      },
+      "sandwich": {
+        "classes": [
+          "hamburger",
+          "pulled_pork_sandwich"
+        ],
+        "accuracy": 0.612,
+        "within_group_error": 0.112,
+        "outside_group_error": 0.276
+      },
+      "tortilla": {
+        "classes": [
+          "tacos",
+          "nachos"
+        ],
+        "accuracy": 0.508,
+        "within_group_error": 0.14,
+        "outside_group_error": 0.352
+      },
+      "raw_fish": {
+        "classes": [
+          "sushi",
+          "sashimi"
+        ],
+        "accuracy": 0.772,
+        "within_group_error": 0.07,
+        "outside_group_error": 0.158
       }
     },
     "ResNet-50 (transfer)": {
@@ -185,6 +265,28 @@
       "pizza": 0.9050505050505051,
       "french_fries": 0.90625,
       "caesar_salad": 0.8944337811900192
+    },
+    "ResNet-50 (random init)": {
+      "steak": 0.4099099099099099,
+      "filet_mignon": 0.44834307992202727,
+      "prime_rib": 0.6852886405959032,
+      "pork_chop": 0.5041666666666667,
+      "ramen": 0.7075664621676891,
+      "pho": 0.8404669260700389,
+      "chocolate_cake": 0.6191304347826087,
+      "chocolate_mousse": 0.5104602510460251,
+      "tiramisu": 0.7037773359840954,
+      "spaghetti_bolognese": 0.8015717092337917,
+      "spaghetti_carbonara": 0.8431771894093686,
+      "hamburger": 0.6283185840707964,
+      "pulled_pork_sandwich": 0.6368932038834951,
+      "tacos": 0.49019607843137253,
+      "nachos": 0.5903890160183066,
+      "sushi": 0.6903765690376569,
+      "sashimi": 0.8215613382899628,
+      "pizza": 0.82421875,
+      "french_fries": 0.8481262327416174,
+      "caesar_salad": 0.806949806949807
     },
     "ResNet-50 (transfer)": {
       "steak": 0.6442687747035574,

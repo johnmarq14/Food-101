@@ -68,6 +68,8 @@ def main():
     history = load_json(run / "history.json")["history"]
     metrics = {
         "model": cfg["model"],
+        "run_name": cfg.get("run_name", cfg["model"]),
+        "pretrained": cfg.get("pretrained", False),
         "split": args.split,
         "num_images": int(n),
         "accuracy": float(accuracy_score(y, y_pred)),
@@ -94,7 +96,7 @@ def main():
     cm = confusion_matrix(y, y_pred, labels=labels)
     np.savetxt(out / "confusion_matrix.csv", cm, fmt="%d", delimiter=",",
                header=",".join(classes), comments="")
-    title = (f"{cfg['model']} - {args.split} set "
+    title = (f"{metrics['run_name']} - {args.split} set "
              f"(acc {metrics['accuracy']:.3f}, macro-F1 {metrics['macro_f1']:.3f})")
     plot_confusion_matrix(cm, classes, out / "confusion_matrix.png", title)
 
@@ -120,15 +122,15 @@ def main():
     plot_image_grid(
         [(ds.path(i), f"true: {pretty(classes[y[i]])}\npred: {pretty(classes[y_pred[i]])} "
                       f"({conf[i]:.0%})", False) for i in wrong],
-        out / "errors.png", f"{cfg['model']}: most confident mistakes")
+        out / "errors.png", f"{metrics['run_name']}: most confident mistakes")
     right = np.where(y == y_pred)[0]
     rng = np.random.default_rng(0)
     right = rng.choice(right, size=min(8, len(right)), replace=False) if len(right) else []
     plot_image_grid(
         [(ds.path(i), f"{pretty(classes[y[i]])} ({conf[i]:.0%})", True) for i in right],
-        out / "correct.png", f"{cfg['model']}: correct predictions")
+        out / "correct.png", f"{metrics['run_name']}: correct predictions")
 
-    print(f"{cfg['model']} on {args.split} ({n} images): accuracy {metrics['accuracy']:.4f}, "
+    print(f"{metrics['run_name']} on {args.split} ({n} images): accuracy {metrics['accuracy']:.4f}, "
           f"macro-F1 {metrics['macro_f1']:.4f}, top-5 {metrics['top5_accuracy']:.4f}")
     print(f"Outputs in {out}")
 

@@ -1,0 +1,18 @@
+# Optional ablation: the same ResNet-50 architecture and 12-epoch schedule as
+# resnet50.yaml, but starting from random weights instead of ImageNet.
+# Comparing it with resnet50.yaml isolates the effect of pretraining.
+run_name: resnet50_scratch
+model: resnet50
+pretrained: false
+image_size: 224
+batch_size: 32
+epochs: 12
+freeze_epochs: 0      # nothing to protect: no pretrained features to freeze
+lr: 0.001             # head learning rate
+backbone_lr: 0.001    # same as the head; a 10x smaller rate only makes sense for pretrained weights
+weight_decay: 0.0001
+label_smoothing: 0.1
+warmup_epochs: 1
+dropout: 0.3
+num_workers: 6
+seed: 42

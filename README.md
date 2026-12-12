@@ -106,6 +106,16 @@ This writes `results/`, which contains:
 - learning curves side by side (`learning_curves.png`)
 - per-class F1 for both models (`per_class_f1.png`)
 
+## Optional: ResNet-50 from random initialization (ablation)
+
+`configs/resnet50_scratch.yaml` trains the same ResNet-50 architecture on the same 12-epoch schedule, but from random weights. Comparing it with the pretrained ResNet-50 shows how much of the gain comes from ImageNet pretraining and how much from the bigger architecture. It takes about 40 minutes on an M3.
+
+```bash
+python scripts/train.py --config configs/resnet50_scratch.yaml
+python scripts/evaluate.py --run runs/resnet50_scratch
+python scripts/compare.py --runs runs/scratch_cnn runs/resnet50_scratch runs/resnet50
+```
+
 ## Google Colab
 
 `notebooks/colab.ipynb` runs the same steps on a free Colab GPU. Choose Runtime → Change runtime type → GPU first.
