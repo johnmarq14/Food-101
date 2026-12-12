@@ -1,0 +1,14 @@
+# Model A: CNN trained from scratch (random initialization).
+run_name: scratch_cnn
+model: scratch_cnn
+pretrained: false
+image_size: 224
+batch_size: 64
+epochs: 40            # needs many epochs; there is no pretrained starting point
+lr: 0.001             # AdamW learning rate (peak, then cosine decay)
+weight_decay: 0.05
+label_smoothing: 0.1
+warmup_epochs: 2
+dropout: 0.3
+num_workers: 6
+seed: 42

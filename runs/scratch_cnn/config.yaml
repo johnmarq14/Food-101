@@ -1,0 +1,13 @@
+batch_size: 64
+dropout: 0.3
+epochs: 40
+image_size: 224
+label_smoothing: 0.1
+lr: 0.001
+model: scratch_cnn
+num_workers: 6
+pretrained: false
+run_name: scratch_cnn
+seed: 42
+warmup_epochs: 2
+weight_decay: 0.05

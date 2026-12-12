@@ -1,0 +1,16 @@
+# Model B: ImageNet-pretrained ResNet-50, fine-tuned (transfer learning).
+run_name: resnet50
+model: resnet50       # also supported: resnet18, efficientnet_b0
+pretrained: true
+image_size: 224
+batch_size: 32
+epochs: 12
+freeze_epochs: 2      # stage 1: train only the new head; stage 2: fine-tune all layers
+lr: 0.001             # head learning rate
+backbone_lr: 0.0001   # 10x smaller so pretrained features are not destroyed
+weight_decay: 0.0001
+label_smoothing: 0.1
+warmup_epochs: 1
+dropout: 0.3
+num_workers: 6
+seed: 42

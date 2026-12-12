@@ -1,0 +1,9 @@
+# Data and trained weights are large; they are rebuilt by the scripts.
+data/
+runs/*/best.pt
+runs/*/last.pt
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/

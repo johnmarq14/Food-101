@@ -1,0 +1,15 @@
+backbone_lr: 0.0001
+batch_size: 32
+dropout: 0.3
+epochs: 12
+freeze_epochs: 2
+image_size: 224
+label_smoothing: 0.1
+lr: 0.001
+model: resnet50
+num_workers: 6
+pretrained: true
+run_name: resnet50
+seed: 42
+warmup_epochs: 1
+weight_decay: 0.0001
