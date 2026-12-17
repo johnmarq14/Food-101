@@ -97,6 +97,14 @@ This writes `runs/<name>/eval/`, which contains: accuracy, macro-F1 and top-5 ac
 
 ## 4. Compare the models
 
+If you also trained the ablation model (see the optional section below), run this. It reproduces the committed `results/` folder exactly:
+
+```bash
+python scripts/compare.py --runs runs/scratch_cnn runs/resnet50_scratch runs/resnet50
+```
+
+If you trained only the two main models, run this instead (note: it overwrites `results/` with a two-model version):
+
 ```bash
 python scripts/compare.py --runs runs/scratch_cnn runs/resnet50
 ```
@@ -106,6 +114,19 @@ This writes `results/`, which contains:
 - learning curves side by side (`learning_curves.png`)
 - per-class F1 for both models (`per_class_f1.png`)
 
+## Results
+
+Test set (official Food-101 test images, 250 per class, 5,000 total). Re-running the commands above should give numbers within a fraction of a percent of these (see Reproducibility). Full details are in `results/comparison.md` and `runs/<name>/eval/metrics.json`.
+
+| | Scratch CNN | ResNet-50 (random init, ablation) | ResNet-50 (ImageNet transfer) |
+|---|---|---|---|
+| Test accuracy | 0.794 | 0.674 | 0.884 |
+| Test macro-F1 | 0.794 | 0.671 | 0.884 |
+| Test top-5 accuracy | 0.974 | 0.948 | 0.988 |
+| Best validation macro-F1 (epoch) | 0.751 (39/40) | 0.634 (11/12) | 0.839 (10/12) |
+| Parameters | 4.7M | 23.5M | 23.5M |
+| Training time on an M3 MacBook Pro | 49 min | 39 min | 35 min |
+
 ## Optional: ResNet-50 from random initialization (ablation)
 
 `configs/resnet50_scratch.yaml` trains the same ResNet-50 architecture on the same 12-epoch schedule, but from random weights. Comparing it with the pretrained ResNet-50 shows how much of the gain comes from ImageNet pretraining and how much from the bigger architecture. It takes about 40 minutes on an M3.
@@ -113,8 +134,9 @@ This writes `results/`, which contains:
 ```bash
 python scripts/train.py --config configs/resnet50_scratch.yaml
 python scripts/evaluate.py --run runs/resnet50_scratch
-python scripts/compare.py --runs runs/scratch_cnn runs/resnet50_scratch runs/resnet50
 ```
+
+Then run the three-model compare command from step 4.
 
 ## Google Colab
 
